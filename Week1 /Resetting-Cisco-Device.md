@@ -10,22 +10,27 @@
 3. Ran the following commands:
 
 ```
-rename flash:config.text flash:config.old
-boot
-n
-en
-rename flash:config.old flash:config.text
-copy flash:config.text system:running-config
+1. flash_init
+2. load_helper
+3. dir flash:
+4. rename flash:config.text flash:config.old
+5. boot
+6. n
+7. en
+8. rename flash:config.old flash:config.text
+9. copy flash:config.text system:running-config
 
-configure terminal
-enable secret badpassword
-enable password badpassword
-line vty 0 15
-password <new_vty_password>
-login
+10. configure terminal
+11. enable secret <new_secret_password>
+12. enable password <new_enable_password>
+13. line vty 0 15
+14. password <new_vty_password>
+15. login
 
-line con 0
-password badpassword
+16. line con 0
+17. password <new_console_password>
+
+18. write memory
 ```
 
 4. Exited configuration mode and ran `write memory` to save the changes.
