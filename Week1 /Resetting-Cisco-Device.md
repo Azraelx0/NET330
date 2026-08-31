@@ -1,6 +1,6 @@
 # Lab Journal – Resetting a Switch/Router
 
-## Website(s) Used
+## Website Used
 - [Cisco: Password Recovery Procedure for the Catalyst 2900XL/3500XL Series Switches](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/12040-pswdrec-2900xl.html)
 
 ## Steps Taken to Reset Device
