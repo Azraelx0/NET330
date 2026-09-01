@@ -53,6 +53,7 @@ Verification that Step 1 was successful:
 Configure trunk ports for Core switches
 
 Add vlans 100, 110, 130, and 140 to the vlan database on Core Switches
+
 Configure FastEthernet 0/1 and 0/2 as trunk ports for the appropriate vlans
 
 Configure trunk ports for Edge switches
@@ -68,9 +69,13 @@ Verification: You should now be able to ping between two systems on the same VLA
 4. Enable Routing
 
 The Core Switches are multi-layer and can route
+
 We will use the EAST-Core Switch as the Router
+
 Enable routing on the the East-Core Switch
+
 Assign the router addresses from the table in step 1 to:
+
 VLANs 100,110,130, 140 to East-Core
 
 Verification: You should now be able to ping between two systems on different VLANs in EAST 
@@ -78,6 +83,7 @@ Verification: You should now be able to ping between two systems on different VL
 5.  Configure East-West Trunk
 
 Configure Gigabit Ethernet 0/1 on both East and West core switches as trunk ports for defined vlans
+
 Copper "cross-over" connector to connect those trunk ports
 
 Verification: You should be able to ping between all devices!
