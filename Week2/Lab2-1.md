@@ -22,7 +22,9 @@ Here is the base network design
 <img width="1226" height="548" alt="image" src="https://github.com/user-attachments/assets/e551bbfa-3037-411c-94d0-f46a5f32a807" />
 
   2.1 Edge Configuration
+
 ####ADD IN COMMANDS FOR EACH SECTION AND/OR STEP 
+
 Configure Edge Switches
 
 Add vlans to the vlan database:
