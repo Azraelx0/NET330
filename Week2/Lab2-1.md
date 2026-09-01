@@ -26,7 +26,6 @@ Here is the base network design
 Configure Edge Switches
 
 Add vlans to the vlan database:
-
 - 100 and 110 to all
 - 130 (Lab1) in East-02 switch only
 - 140 (Lab2) in West-02 switch only
@@ -42,7 +41,6 @@ Useful Commands:
 ```
 
 Configure End User Devices:
-
 - Assign FacStaff PC's IP's from VLAN 100
 - Assign Student PC's IP's from VLAN 110
 - Assign Lab PC's appropriate IP's
@@ -51,6 +49,5 @@ Connect Devices to Edge Switch
 Connect devices with Copper to appropriate ports
 
 Verification that Step 1 was successful:
-
 - Ping devices on same vlan and same switch
 - Not able to ping different vlans or different switch
