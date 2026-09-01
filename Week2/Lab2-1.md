@@ -25,15 +25,14 @@ Here is the base network design
 
 Configure Edge Switches
 
-    Add vlans to the vlan database
-        100 and 110 to all
-        130 (Lab1) in East-02 switch only
-        140 (Lab2) in West-02 switch only
-
-    All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
-    All edge switches assigned VLAN 110 (Student) on ports 13-20
-    East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
-    West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
+Add vlans to the vlan database
+100 and 110 to all
+130 (Lab1) in East-02 switch only
+140 (Lab2) in West-02 switch only
+All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
+All edge switches assigned VLAN 110 (Student) on ports 13-20
+East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
+West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
 Useful Commands:
 
@@ -42,13 +41,12 @@ Useful Commands:
 
 Configure End User Devices
 
-        Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
-        Assign Student PC's IP's from VLAN 110
-        Assign Lab PC's appropriate IP's
+Assign FacStaff PC's IP's from VLAN 100
+Assign Student PC's IP's from VLAN 110
+Assign Lab PC's appropriate IP's
 
 Connect Devices to Edge Switch
-
-        Connect devices with Copper to appropriate ports
+Connect devices with Copper to appropriate ports
 
 Verification that Step 1 is complete:
 
