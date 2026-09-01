@@ -2,6 +2,7 @@
 ## Design a network for a school and build in Packet Tracer.
 
 1. Design Addressing
+```
 | VLAN | VLAN_NAME    | Hosts Needed | Network        | Netmask         | Router Address |
 |------|--------------|--------------|-----------------|------------------|-----------------|
 | 1    | Management   | 250          | 10.7.15.0/24    | 255.255.255.0    | 10.7.15.1       |
@@ -11,3 +12,4 @@
 | 140  | StuLab2      | 65           | 10.7.16.0/25    | 255.255.255.128  | 10.7.16.1       |
 | 200  | StuWireless  | 1024         | 10.7.0.0/21     | 255.255.248.0    | 10.7.0.1        |
 | 210  | FSWireless   | 650          | 10.7.8.0/22     | 255.255.252.0    | 10.7.8.1        |
+```
