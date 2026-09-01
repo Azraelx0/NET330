@@ -1,7 +1,7 @@
 # Lab 2-1
 ## Design a network for a school and build in Packet Tracer.
 
-1. Design Addressing
+### Design Addressing
 
 We were given the IP address range of 10.7.0.0/16
 ```
@@ -15,13 +15,13 @@ We were given the IP address range of 10.7.0.0/16
 | 200  | StuWireless  | 1024         | 10.7.0.0/21     | 255.255.248.0    | 10.7.0.1        |
 | 210  | FSWireless   | 650          | 10.7.8.0/22     | 255.255.252.0    | 10.7.8.1        |
 ```
-2. Start Building Network in Packet Tracer
+### Start Building Network in Packet Tracer
 
 Here is the base network design 
 
 <img width="1226" height="548" alt="image" src="https://github.com/user-attachments/assets/e551bbfa-3037-411c-94d0-f46a5f32a807" />
 
-  2.1 Edge Configuration
+1. Edge Configuration
 
 ####ADD IN COMMANDS FOR EACH SECTION AND/OR STEP 
 
@@ -47,3 +47,38 @@ Connect devices with Copper to appropriate ports
 Verification that Step 1 was successful:
 - Ping devices on same vlan and same switch
 - Not able to ping different vlans or different switch
+
+2. Configure Trunking
+
+Configure trunk ports for Core switches
+
+Add vlans 100, 110, 130, and 140 to the vlan database on Core Switches
+Configure FastEthernet 0/1 and 0/2 as trunk ports for the appropriate vlans
+
+Configure trunk ports for Edge switches
+
+Configure FastEthernet 0/1 as trunk port for the appropriate vlans
+
+3. Connect Edge Switches to Core
+
+- Create Cross-over cable connection between edge switch and core switch trunk ports
+
+Verification: You should now be able to ping between two systems on the same VLAN on different switches
+
+4. Enable Routing
+
+The Core Switches are multi-layer and can route
+We will use the EAST-Core Switch as the Router
+Enable routing on the the East-Core Switch
+Assign the router addresses from the table in step 1 to:
+VLANs 100,110,130, 140 to East-Core
+
+Verification: You should now be able to ping between two systems on different VLANs in EAST 
+
+5.  Configure East-West Trunk
+
+Configure Gigabit Ethernet 0/1 on both East and West core switches as trunk ports for defined vlans
+Copper "cross-over" connector to connect those trunk ports
+
+Verification: You should be able to ping between all devices!
+
