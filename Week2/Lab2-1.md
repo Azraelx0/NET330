@@ -15,3 +15,4 @@ We were given the IP address range of 10.7.0.0/16
 | 200  | StuWireless  | 1024         | 10.7.0.0/21     | 255.255.248.0    | 10.7.0.1        |
 | 210  | FSWireless   | 650          | 10.7.8.0/22     | 255.255.252.0    | 10.7.8.1        |
 ```
+2. Start Building Network in Packet Tracer
