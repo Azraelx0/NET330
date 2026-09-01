@@ -22,7 +22,7 @@ Here is the base network design
 <img width="1226" height="548" alt="image" src="https://github.com/user-attachments/assets/e551bbfa-3037-411c-94d0-f46a5f32a807" />
 
   2.1 Edge Configuration
-
+####ADD IN COMMANDS FOR EACH SECTION AND/OR STEP 
 Configure Edge Switches
 
 Add vlans to the vlan database:
@@ -33,12 +33,6 @@ Add vlans to the vlan database:
 - All edge switches assigned VLAN 110 (Student) on ports 13-20
 - East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 - West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
-
-Useful Commands:
-```
-(config)interface range FastEthernet 0/x-y (let's you configure multiple ports at one time)
-(config-if-range)switchport access vlan x (defines the vlan for all ports in the range)
-```
 
 Configure End User Devices:
 - Assign FacStaff PC's IP's from VLAN 100
