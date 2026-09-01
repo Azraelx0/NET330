@@ -16,3 +16,5 @@ We were given the IP address range of 10.7.0.0/16
 | 210  | FSWireless   | 650          | 10.7.8.0/22     | 255.255.252.0    | 10.7.8.1        |
 ```
 2. Start Building Network in Packet Tracer
+
+<img width="1226" height="548" alt="image" src="https://github.com/user-attachments/assets/e551bbfa-3037-411c-94d0-f46a5f32a807" />
