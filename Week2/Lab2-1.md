@@ -1,8 +1,7 @@
 # Lab 2-1
 ## Design a network for a school and build in Packet Tracer.
 
-1. Design Addressing
-    We were given the IP address range of 10.7.0.0/16 
+1. Design Addressing<br>We were given the IP address range of 10.7.0.0/16 
 ```
 | VLAN | VLAN_NAME    | Hosts Needed | Network        | Netmask         | Router Address |
 |------|--------------|--------------|-----------------|------------------|-----------------|
