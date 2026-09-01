@@ -61,7 +61,7 @@ Configure FastEthernet 0/1 as trunk port for the appropriate vlans
 
 3. Connect Edge Switches to Core
 
-- Create Cross-over cable connection between edge switch and core switch trunk ports
+Create Cross-over cable connection between edge switch and core switch trunk ports
 
 Verification: You should now be able to ping between two systems on the same VLAN on different switches
 
