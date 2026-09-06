@@ -23,8 +23,6 @@ Here is the base network design
 
 1. Edge Configuration
 
-####ADD IN COMMANDS FOR EACH SECTION AND/OR STEP 
-
 Configure Edge Switches
 
 Add vlans to the vlan database:
@@ -36,6 +34,12 @@ Add vlans to the vlan database:
 - East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 - West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
+In order to add a vlan to the vlan database on the designated switch we navigate to the switch, select the config tab, then vlan database
+We can then simply click add to add the required vlan
+The console commands would be as follows: (using the East-Edge-01 switch as example)
+
+```<img width="440" height="141" alt="image" src="https://github.com/user-attachments/assets/619afe82-5418-4645-bf10-48a52139dbc1" />
+```
 Configure End User Devices:
 - Assign FacStaff PC's IP's from VLAN 100
 - Assign Student PC's IP's from VLAN 110
@@ -47,6 +51,7 @@ Connect devices with Copper to appropriate ports
 Verification that Step 1 was successful:
 - Ping devices on same vlan and same switch
 - Not able to ping different vlans or different switch
+
 
 2. Configure Trunking
 
