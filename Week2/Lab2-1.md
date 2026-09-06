@@ -38,11 +38,13 @@ First, we select the switch we want to configure. so East-Edge-01
 
 Now enter the CLI by selecting the CLI tab
 
-Press enter, then type the following commands and enter (seperately)
+Press enter, then type the following commands
 
 ```enable```
 
 ```config terminal``` (configure terminal works as well)
+
+<img width="458" height="62" alt="image" src="https://github.com/user-attachments/assets/027f2e22-3285-4061-a9c3-58fff2a41cdd" />
 
 Now we're ready to configure the switch
 
