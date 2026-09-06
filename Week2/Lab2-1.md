@@ -101,11 +101,11 @@ Student-04	East-Edge-02	10.7.12.14	255.255.254.0	10.7.12.1
 Student-05	West-Edge-01	10.7.12.15	255.255.254.0	10.7.12.1
 Student-06	West-Edge-02	10.7.12.16	255.255.254.0	10.7.12.1
 
-```Lab PCs (East-Edge-02 = VLAN 130, West-Edge-02 = VLAN 140)
-Device	Switch	      VLAN IP Address	  Mask	          Gateway
-Lab1-01	East-Edge-02	130	 10.7.16.130	255.255.255.192	10.7.16.129
-Lab1-02	East-Edge-02	130	 10.7.16.131	255.255.255.192	10.7.16.129
-Lab2-01	West-Edge-02	140	 10.7.16.10	  255.255.255.128	10.7.16.1```
+Lab PCs (East-Edge-02 = VLAN 130, West-Edge-02 = VLAN 140)
+```Device	Switch	      VLAN IP Address	  Mask	          Gateway```
+```Lab1-01	East-Edge-02	130	 10.7.16.130	255.255.255.192	10.7.16.129```
+```Lab1-02	East-Edge-02	130	 10.7.16.131	255.255.255.192	10.7.16.129```
+```Lab2-01	West-Edge-02	140	 10.7.16.10	  255.255.255.128	10.7.16.1```
 
 
 Connect Devices to Edge Switch
