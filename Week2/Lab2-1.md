@@ -34,9 +34,18 @@ Add vlans to the vlan database:
 - East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 - West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
+First, we select the switch we want to configure. so East-Edge-01
+Now enter the CLI by selecting the CLI tab
+Press enter
+```enable```
+```config terminal``` (configure terminal works as well)
+Now we're ready to configure the switch
 To do this in the most efficient way possible we will use the following command templates
-```(config)interface range FastEthernet 0/x-y (let's you configure multiple ports at one time)
-(config-if-range)switchport access vlan x (defines the vlan for all ports in the range)```
+```(config)interface range FastEthernet 0/x-y (let's you configure multiple ports at one time)```
+```(config-if-range)switchport access vlan x (defines the vlan for all ports in the range)```
+Create the vlan
+```vlan 100```
+So on East-Edge-01 switch we will add vlan 100 (FacStaff) on ports 4-12 and vlan 110 (Student) on ports 13-20
 
 
 
