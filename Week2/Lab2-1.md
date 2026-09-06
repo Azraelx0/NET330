@@ -54,9 +54,13 @@ To do this in the most efficient way possible we will use the following command 
 
 ```(config-if-range)switchport access vlan x (defines the vlan for all ports in the range)```
 
-Create the vlan
+Create the vlans
 
 ```vlan 100```
+```name FacStaff```
+
+<img width="342" height="85" alt="image" src="https://github.com/user-attachments/assets/8828ec21-ebc0-4fe7-9fb7-6b3314267225" />
+
 
 So on East-Edge-01 switch we will add vlan 100 (FacStaff) on ports 4-12 and vlan 110 (Student) on ports 13-20
 
