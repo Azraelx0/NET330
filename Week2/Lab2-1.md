@@ -38,7 +38,7 @@ First, we select the switch we want to configure. so East-Edge-01
 
 Now enter the CLI by selecting the CLI tab
 
-Press enter
+Press enter, then type the following commands and enter (seperately)
 
 ```enable```
 
