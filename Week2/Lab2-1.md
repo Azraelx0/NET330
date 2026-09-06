@@ -59,6 +59,8 @@ Create the vlans
 ```vlan 100```
 ```name FacStaff```
 
+Repeat for Student vlan (note I won't repeat the above commands for the rest of the switches but they will be in the screenshots)
+
 <img width="342" height="85" alt="image" src="https://github.com/user-attachments/assets/8828ec21-ebc0-4fe7-9fb7-6b3314267225" />
 
 
