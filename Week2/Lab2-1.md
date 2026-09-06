@@ -34,13 +34,11 @@ Add vlans to the vlan database:
 - East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 - West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
-In order to add a vlan to the vlan database on the designated switch we navigate to the switch, select the config tab, then vlan database
+To do this in the most efficient way possible we will use the following command templates
+```(config)interface range FastEthernet 0/x-y (let's you configure multiple ports at one time)
+(config-if-range)switchport access vlan x (defines the vlan for all ports in the range)```
 
-We can then simply click add to add the required vlan
 
-The console commands would be as follows: (using the East-Edge-01 switch as example)
-
-<img width="440" height="141" alt="image" src="https://github.com/user-attachments/assets/619afe82-5418-4645-bf10-48a52139dbc1" />
 
 Configure End User Devices:
 - Assign FacStaff PC's IP's from VLAN 100
