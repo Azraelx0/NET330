@@ -37,6 +37,7 @@ Add vlans to the vlan database:
 In order to add a vlan to the vlan database on the designated switch we navigate to the switch, select the config tab, then vlan database
 
 We can then simply click add to add the required vlan
+
 The console commands would be as follows: (using the East-Edge-01 switch as example)
 
 <img width="440" height="141" alt="image" src="https://github.com/user-attachments/assets/619afe82-5418-4645-bf10-48a52139dbc1" />
