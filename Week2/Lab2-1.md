@@ -72,6 +72,7 @@ Now we will add vlan 100 (FacStaff) on ports 4-12 and vlan 110 (Student) on port
 
 ```(config-if-range)switchport access vlan 100```
 
+Then type ```end``` (this command exits any config level and returns you to privileged terminal) and ```write memory``` (can also do wr or write mem) to save the config
 Repeat this for the following switches and vlans
 
 Configure End User Devices:
