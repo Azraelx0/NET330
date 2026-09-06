@@ -3,21 +3,36 @@
 
 ### ROUTER SETUP COMMANDS
 
-Show interfaces #Shows what the current interfaces ip addresses are 
+Show interfaces #Shows what the current interfaces ip addresses are
+
 Enable 
+
 Config
+
 Interface fastethernet 0/0
+
 Ip address 192.168.3.1 255.255.255.0
+
 No shutdown
+
 Exit
+
 Exit
+
 Show interfaces #Make sure changes are fixed 
+
 Config 
+
 Interface fastethernet 0/1
+
 Ip address 192.168.1.1 255.255.255.0
+
 No shutdown 
+
 Exit
+
 Exit
+
 Show interfaces #Make sure changes are fixed 
 
 Successful Ping:
