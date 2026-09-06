@@ -5,7 +5,7 @@
 
 We were given the IP address range of 10.7.0.0/16
 ```
-| VLAN | VLAN_NAME    | Hosts Needed | Network        | Netmask         | Router Address |
+| VLAN | VLAN_NAME    | Hosts Needed | Network         | Netmask          | Router Address  |
 |------|--------------|--------------|-----------------|------------------|-----------------|
 | 1    | Management   | 250          | 10.7.15.0/24    | 255.255.255.0    | 10.7.15.1       |
 | 100  | FacStaff     | 200          | 10.7.14.0/24    | 255.255.255.0    | 10.7.14.1       |
@@ -61,6 +61,8 @@ Create the vlans
 ```vlan 100```
 ```name FacStaff```
 
+Can delete vlan with commmand ```no vlan x``` (replace x with vlan number)
+
 Repeat for Student vlan (note I won't repeat the above commands for the rest of the switches but they will be in the screenshots)
 
 <img width="342" height="85" alt="image" src="https://github.com/user-attachments/assets/8828ec21-ebc0-4fe7-9fb7-6b3314267225" />
@@ -73,12 +75,38 @@ Now we will add vlan 100 (FacStaff) on ports 4-12 and vlan 110 (Student) on port
 ```(config-if-range)switchport access vlan 100```
 
 Then type ```end``` (this command exits any config level and returns you to privileged terminal) and ```write memory``` (can also do wr or write mem) to save the config
+
 Repeat this for the following switches and vlans
 
 Configure End User Devices:
 - Assign FacStaff PC's IP's from VLAN 100
 - Assign Student PC's IP's from VLAN 110
 - Assign Lab PC's appropriate IP's
+
+FacStaff PCs (VLAN 100 — 10.7.14.0/24, GW 10.7.14.1)
+Device	    Switch	      IP Address	Mask	        Gateway
+FacStaff-01	East-Edge-01	10.7.14.11	255.255.255.0	10.7.14.1
+FacStaff-02	East-Edge-01	10.7.14.12	255.255.255.0	10.7.14.1
+FacStaff-03	East-Edge-02	10.7.14.13	255.255.255.0	10.7.14.1
+FacStaff-04	East-Edge-02	10.7.14.14	255.255.255.0	10.7.14.1
+FacStaff-05	West-Edge-01	10.7.14.15	255.255.255.0	10.7.14.1
+FacStaff-06	West-Edge-02	10.7.14.16	255.255.255.0	10.7.14.1
+
+Student Laptops (VLAN 110 — 10.7.12.0/23, GW 10.7.12.1)
+Device	    Switch	      IP Address	Mask	        Gateway
+Student-01	East-Edge-01	10.7.12.11	255.255.254.0	10.7.12.1
+Student-02	East-Edge-01	10.7.12.12	255.255.254.0	10.7.12.1
+Student-03	East-Edge-02	10.7.12.13	255.255.254.0	10.7.12.1
+Student-04	East-Edge-02	10.7.12.14	255.255.254.0	10.7.12.1
+Student-05	West-Edge-01	10.7.12.15	255.255.254.0	10.7.12.1
+Student-06	West-Edge-02	10.7.12.16	255.255.254.0	10.7.12.1
+
+```Lab PCs (East-Edge-02 = VLAN 130, West-Edge-02 = VLAN 140)
+Device	Switch	      VLAN IP Address	  Mask	          Gateway
+Lab1-01	East-Edge-02	130	 10.7.16.130	255.255.255.192	10.7.16.129
+Lab1-02	East-Edge-02	130	 10.7.16.131	255.255.255.192	10.7.16.129
+Lab2-01	West-Edge-02	140	 10.7.16.10	  255.255.255.128	10.7.16.1```
+
 
 Connect Devices to Edge Switch
 Connect devices with Copper to appropriate ports
