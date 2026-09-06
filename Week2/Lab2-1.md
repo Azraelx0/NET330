@@ -35,6 +35,7 @@ Add vlans to the vlan database:
 - West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
 In order to add a vlan to the vlan database on the designated switch we navigate to the switch, select the config tab, then vlan database
+
 We can then simply click add to add the required vlan
 The console commands would be as follows: (using the East-Edge-01 switch as example)
 
