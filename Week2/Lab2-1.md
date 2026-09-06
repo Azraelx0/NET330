@@ -67,9 +67,12 @@ Repeat for Student vlan (note I won't repeat the above commands for the rest of 
 
 
 Now we will add vlan 100 (FacStaff) on ports 4-12 and vlan 110 (Student) on ports 13-20
+
 ```(config)interface range FastEthernet 0/4-12```
+
 ```(config-if-range)switchport access vlan 100```
 
+Repeat this for the following switches and vlans
 
 Configure End User Devices:
 - Assign FacStaff PC's IP's from VLAN 100
