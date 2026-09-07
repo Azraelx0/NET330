@@ -34,7 +34,7 @@ sudo apt install isc-dhcp-server
 ```
 Note: If apt update fails on TLS/time errors fix clock with ```sudo date --set="yyyy-mm-dd hh:mm:ss"```
 
-### On Skiff Switch
+### On Skiff Switch (Disconnect kali server from ireland network)
 1. Set static IP on eth0
 ```
 sudo ip addr add 192.168.1.100/24 dev eth0
@@ -45,7 +45,7 @@ ip addr show eth0
 1. Edit interface binding
 ```
 sudo nano /etc/default/isc-dhcp-server
-add/updaate line to # INTERFACESv4="eth0"
+add/update line to # INTERFACESv4="eth0"
 ```
 
 2. Edit dhcp scope config
