@@ -69,3 +69,15 @@ sudo systemctl start isc-dhcp-server
 sudo systemctl restart isc-dhcp-server
 sudo systemctl status isc-dhcp-server
 ```
+### Add helper address to router on foster interface
+```
+enable
+configure terminal
+
+interface FastEthernet0/1
+ ip helper-address 192.168.1.100
+ exit
+
+end
+write memory
+```
