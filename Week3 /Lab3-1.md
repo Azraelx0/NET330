@@ -45,12 +45,13 @@ ip addr show eth0
 1. Edit interface binding
 ```
 sudo nano /etc/default/isc-dhcp-server
-add line # INTERFACESv4="eth0"
+add/updaate line to # INTERFACESv4="eth0"
 ```
 
-# Edit scope config
-sudo nano /etc/dhcp/dhcpd.conf
-# Add following to bottom
+2. Edit dhcp scope config
+```sudo nano /etc/dhcp/dhcpd.conf```
+ - Add the following to bottom of conf
+```
 subnet 192.168.1.0 netmask 255.255.255.0 {
   range 192.168.1.200 192.168.1.205;
   option routers 192.168.1.1;
@@ -60,3 +61,9 @@ subnet 192.168.3.0 netmask 255.255.255.0 {
   option routers 192.168.3.1;
 }
 ```
+3. Start DHCP Server
+
+Use the following commands as needed, shouldn't need restart
+```sudo systemctl start isc-dhcp-server```
+```sudo systemctl restart isc-dhcp-server```
+```sudo systemctl status isc-dhcp-server```
