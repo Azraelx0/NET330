@@ -64,6 +64,8 @@ subnet 192.168.3.0 netmask 255.255.255.0 {
 3. Start DHCP Server
 
 Use the following commands as needed, shouldn't need restart
-```sudo systemctl start isc-dhcp-server```
-```sudo systemctl restart isc-dhcp-server```
-```sudo systemctl status isc-dhcp-server```
+```
+sudo systemctl start isc-dhcp-server
+sudo systemctl restart isc-dhcp-server
+sudo systemctl status isc-dhcp-server
+```
