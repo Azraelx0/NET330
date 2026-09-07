@@ -41,9 +41,12 @@ sudo ip addr add 192.168.1.100/24 dev eth0
 sudo ip link set eth0 up
 ip addr show eth0
 ```
-### Edit interface binding
+### On Skiff Server (kali)
+1. Edit interface binding
+```
 sudo nano /etc/default/isc-dhcp-server
-# INTERFACESv4="eth0"
+add line # INTERFACESv4="eth0"
+```
 
 # Edit scope config
 sudo nano /etc/dhcp/dhcpd.conf
