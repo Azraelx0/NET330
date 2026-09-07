@@ -2,7 +2,7 @@
 
 <img width="795" height="557" alt="image" src="https://github.com/user-attachments/assets/0e604c07-a042-4165-8ceb-2ae71d08d044" />
 
-###Set up Router (This should be done already)
+### Set up Router (This should be done already)
 
 ```enable
 configure terminal
@@ -23,18 +23,25 @@ interface FastEthernet0/1
 end
 write memory
 ```
-If apt update fails on TLS/time errors fix clock with ```sudo date --set="yyyy-mm-dd hh:mm:ss"```
 
-### Set-up DHCP on Skiff Server
+
+### Set-up DHCP on Skiff Server (kali)
+
+1. In a terminal run
+```
 sudo apt update
 sudo apt install isc-dhcp-server
+```
+Note: If apt update fails on TLS/time errors fix clock with ```sudo date --set="yyyy-mm-dd hh:mm:ss"```
 
-# Set static IP on eth0 (or use nmtui/nmcli if NetworkManager is running)
+### On Skiff Switch
+1. Set static IP on eth0
+```
 sudo ip addr add 192.168.1.100/24 dev eth0
 sudo ip link set eth0 up
 ip addr show eth0
-
-# Edit interface binding
+```
+### Edit interface binding
 sudo nano /etc/default/isc-dhcp-server
 # INTERFACESv4="eth0"
 
