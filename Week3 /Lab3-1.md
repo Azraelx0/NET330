@@ -2,7 +2,7 @@
 
 <img width="795" height="557" alt="image" src="https://github.com/user-attachments/assets/0e604c07-a042-4165-8ceb-2ae71d08d044" />
 
-1. Set up Router (This should be done already)
+###Set up Router (This should be done already)
 
 ```enable
 configure terminal
@@ -23,10 +23,9 @@ interface FastEthernet0/1
 end
 write memory
 ```
-```
-# Fix clock if apt update fails on TLS/time errors
-sudo date --set="yyyy-mm-dd hh:mm:ss"
+If apt update fails on TLS/time errors fix clock with ```sudo date --set="yyyy-mm-dd hh:mm:ss"```
 
+### Set-up DHCP on Skiff Server
 sudo apt update
 sudo apt install isc-dhcp-server
 
