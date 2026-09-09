@@ -117,44 +117,162 @@ Verification that Step 1 was successful:
 - Ping devices on same vlan and same switch
 - Not able to ping different vlans or different switch
 
-
 2. Configure Trunking
 
-Configure trunk ports for Core switches
+Configure trunk ports for Core switches. Add vlans 100, 110, 130, and 140 to the vlan database on Core Switches
+Configure FastEthernet 0/1 and 0/2 as trunk ports for the appropriate vlans. Configure trunk ports for Edge switches. Configure FastEthernet 0/1 as trunk port for the appropriate vlans
 
-Add vlans 100, 110, 130, and 140 to the vlan database on Core Switches
+#### On the East-Core-Switch-01
+```
+enable
+configure terminal
 
-Configure FastEthernet 0/1 and 0/2 as trunk ports for the appropriate vlans
+vlan 100
+ name FacStaff
+vlan 110
+ name Student
+vlan 130
+ name Lab1
+vlan 140
+ name Lab2
+exit
 
-Configure trunk ports for Edge switches
+interface FastEthernet 0/1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 100,110
+exit
 
-Configure FastEthernet 0/1 as trunk port for the appropriate vlans
+interface FastEthernet 0/2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 100,110,130
+exit
+
+end
+wr
+```
+
+Note: needed to use ```switchport trunk encapsulation dot1q``` to fix this error:
+
+<img width="755" height="30" alt="image" src="https://github.com/user-attachments/assets/86aa0302-7eb6-42d5-b902-2dea58b0dc19" />
+
+#### On West-Core-Switch-01
+```
+enable
+configure terminal
+
+vlan 100
+name FacStaff
+vlan 110
+name Student
+vlan 130
+name Lab1
+vlan 140
+name Lab2
+exit
+
+interface FastEthernet 0/1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 100,110
+exit
+
+interface FastEthernet 0/2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 100,110,140
+exit
+
+end
+wr
+```
+
 
 3. Connect Edge Switches to Core
 
 Create Cross-over cable connection between edge switch and core switch trunk ports
 
+East-Edge-01 Fa0/1 -> East-Core-Switch-01 Fa0/1
+East-Edge-02 Fa0/1 -> East-Core-Switch-01 Fa0/2
+West-Edge-01 Fa0/1 -> West-Core-Swith-01 Fa0/1
+West-Edge-02 Fa0/1 -> West-Core-Swith-01 Fa0/2
+East-Core-Switch-01 Gi0/1 -> West-Core-Swith-01 Gi0/1
+
 Verification: You should now be able to ping between two systems on the same VLAN on different switches
+
+<img width="418" height="241" alt="image" src="https://github.com/user-attachments/assets/8745c485-57ad-47d7-8532-84b992466b10" />
+
+Successful ping shown between FacStaff-01 and FacStaff-03
 
 4. Enable Routing
 
-The Core Switches are multi-layer and can route
-
-We will use the EAST-Core Switch as the Router
-
-Enable routing on the the East-Core Switch
+The Core Switches are multi-layer and can route. We will use the EAST-Core Switch as the Router
 
 Assign the router addresses from the table in step 1 to:
 
 VLANs 100,110,130, 140 to East-Core
 
+#### On East-Core-Switch-01
+```
+enable
+configure terminal
+
+ip routing
+
+interface vlan 100
+ip address 10.7.14.1 255.255.255.0
+no shutdown
+exit
+
+interface vlan 110
+ip address 10.7.12.1 255.255.254.0
+no shutdown
+exit
+
+interface vlan 130
+ip address 10.7.16.129 255.255.255.192
+no shutdown
+exit
+
+interface vlan 140
+ip address 10.7.16.1 255.255.255.128
+no shutdown
+exit
+
+end
+wr
+```
 Verification: You should now be able to ping between two systems on different VLANs in EAST 
+
+<img width="437" height="238" alt="image" src="https://github.com/user-attachments/assets/e236fc90-18fc-4c1f-980f-c015cdb3e486" />
+
+Successful ping shown between FacStaff-01 and Lab1-01
 
 5.  Configure East-West Trunk
 
-Configure Gigabit Ethernet 0/1 on both East and West core switches as trunk ports for defined vlans
+Configure Gigabit Ethernet 0/1 on both East and West core switches as trunk ports for defined vlans. Copper "cross-over" connector to connect those trunk ports
 
-Copper "cross-over" connector to connect those trunk ports
+#### On BOTH core switches
+```
+enable
+configure terminal
 
+interface GigabitEthernet 0/1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 100,110,130,140
+exit
+
+end
+write memory
+```
 Verification: You should be able to ping between all devices!
 
+<img width="438" height="241" alt="image" src="https://github.com/user-attachments/assets/cb57f050-120d-4887-ad87-4233fb0162ba" />
+
+Successful ping from Student-01 to Lab2-01
+
+<img width="447" height="257" alt="image" src="https://github.com/user-attachments/assets/7f35e968-5a09-47a4-8fd3-c11b8dd5e61a" />
+
+Successful ping from FacStaff-04 to Student-05
