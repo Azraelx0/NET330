@@ -3,7 +3,7 @@ This lab will build upon our previous week's Packet Tracer file. Currently our n
 
 <img width="1300" height="627" alt="image" src="https://github.com/user-attachments/assets/16ec5f75-ae24-476e-9a92-9b20883aec78" />
 
-Network Table (IP Range Give was 10.7.0.0/16):
+### Network Table (IP Range Give was 10.7.0.0/16):
 ```
 | VLAN | VLAN_NAME    | Hosts Needed | Network         | Netmask          | Router Address  |
 |------|--------------|--------------|-----------------|------------------|-----------------|
