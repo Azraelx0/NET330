@@ -18,7 +18,47 @@ This lab will build upon our previous week's Packet Tracer file. Currently our n
 ## Prep For Lab
 Add a server to the network that will become our DHCP server.
 
-Just drag and drop a generic server from End Devices in Packet Tracer. Then click on the server and add the following:
+1. Just drag and drop a generic server from End Devices in Packet Tracer. Then click on the server and add the following:
 - IPv4 Address: 10.7.15.2
 - Subnet Mask: 255.255.255.0
 - Default Gateway: 10.7.15.1
+
+2. On East-Core-Switch-01 config the following:
+
+Add Fa0/3 as access port on VLAN 1
+```
+enable
+configure terminal
+
+interface FastEthernet 0/3
+ switchport mode access
+ switchport access vlan 1
+exit
+
+end
+write memory
+```
+3. Assign the Mgmt IP to East-Core-Switch-01
+```
+enable
+configure terminal
+
+interface vlan 1
+ ip address 10.7.15.1 255.255.255.0
+ no shutdown
+exit
+
+end
+write memory
+```
+4. Physical Connections
+
+Using copper straight-through connect server's FastEthernet 0/1 to the East-Core-Switch's Fa0/3
+
+5. Test
+
+Ping to both FacStaff-03 and Student-02 shown below:
+
+<img width="438" height="415" alt="image" src="https://github.com/user-attachments/assets/cc1176f1-5f19-4544-bb31-65e02d32daaa" />
+
+##
