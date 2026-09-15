@@ -15,3 +15,10 @@ This lab will build upon our previous week's Packet Tracer file. Currently our n
 | 200  | StuWireless  | 1024         | 10.7.0.0/21     | 255.255.248.0    | 10.7.0.1        |
 | 210  | FSWireless   | 650          | 10.7.8.0/22     | 255.255.252.0    | 10.7.8.1        |
 ```
+## Prep For Lab
+Add a server to the network that will become our DHCP server.
+
+Just drag and drop a generic server from End Devices in Packet Tracer. Then click on the server and add the following:
+- IPv4 Address: 10.7.15.2
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 10.7.15.1
