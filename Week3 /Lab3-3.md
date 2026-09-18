@@ -126,8 +126,7 @@ wr
 ```
  
 Connected the workstation to Fa0/4 with a copper straight-through cable, then set its IP Configuration to **DHCP**. It picked up `10.7.15.100` with the right gateway and mask, confirming the server itself works.
- 
-<img width="" height="" alt="Workstation received DHCP address from serverPool" src="" />
+
 ### Configure DHCP Relay
  
 DHCP requests are broadcasts, and broadcasts don't cross a router. Since East-Core-Switch-01 routes between all the user VLANs, it needs to be told to forward those broadcasts to the DHCP server as a normal unicast packet instead. This is what `ip helper-address` does.
