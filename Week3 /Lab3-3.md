@@ -61,7 +61,7 @@ Ping to both FacStaff-03 and Student-02 shown below:
 
 <img width="438" height="415" alt="image" src="https://github.com/user-attachments/assets/cc1176f1-5f19-4544-bb31-65e02d32daaa" />
 
-### II. Configure the DHCP Server
+### Configure the DHCP Server
  
 Renamed the generic server from Lab Prep to `DHCP-01`. It's already connected to East-Core-Switch-01 Fa0/3 on VLAN 1 (Management) from last week.
  
@@ -108,8 +108,7 @@ DNS and TFTP were left at `0.0.0.0` for every pool since we're not using either.
  
 Started each pool above the static IPs already handed out in Lab 2-1, so DHCP wouldn't hand out an address that's already in use.
  
-<img width="" height="" alt="DHCP pools configured on DHCP-01" src="" />
-### III. Test the DHCP Server
+### Test the DHCP Server
  
 Added a plain workstation directly to East-Core-Switch-01 to test the Management pool before touching the rest of the network.
  
@@ -129,7 +128,7 @@ wr
 Connected the workstation to Fa0/4 with a copper straight-through cable, then set its IP Configuration to **DHCP**. It picked up `10.7.15.100` with the right gateway and mask, confirming the server itself works.
  
 <img width="" height="" alt="Workstation received DHCP address from serverPool" src="" />
-### IV. Configure DHCP Relay
+### Configure DHCP Relay
  
 DHCP requests are broadcasts, and broadcasts don't cross a router. Since East-Core-Switch-01 routes between all the user VLANs, it needs to be told to forward those broadcasts to the DHCP server as a normal unicast packet instead. This is what `ip helper-address` does.
  
@@ -160,7 +159,7 @@ wr
  
 Only needed on East-Core since that's the only switch with the VLAN interfaces (gateways) configured.
  
-### V. Configure Clients to use DHCP
+### Configure Clients to use DHCP
  
 Went into each FacStaff, Student, and Lab PC/laptop and flipped IP Configuration from **Static** to **DHCP**.
  
