@@ -63,7 +63,7 @@ Ping to both FacStaff-03 and Student-02 shown below:
 
 ### Configure the DHCP Server
  
-Renamed the generic server from Lab Prep to `DHCP-01`. It's already connected to East-Core-Switch-01 Fa0/3 on VLAN 1 (Management) from last week.
+Renamed the generic server from Lab Prep to `DHCP-01`.
  
 Went to the **Services** tab, then **DHCP**, and turned the service **On**.
  
