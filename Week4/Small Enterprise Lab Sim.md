@@ -1,6 +1,6 @@
 # Lab 4-1: Small Enterprise Network
 
-Finished Packet Tracer File: [Download Lab 4-1 Packet Tracer file](NET330-Lab4-1.pkt)
+Finished Packet Tracer File: [Download Lab 4-1 Packet Tracer file](NET-330-Lab4-1.pkt)
 
 ## Overview
 
