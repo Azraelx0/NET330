@@ -142,17 +142,18 @@ The DHCP server was set statically to 10.20.6.10 with a gateway of 10.20.6.1. I 
  
 The server picks the correct pool by matching the gateway address the router forwards the request from. Because of this, the gateway in each pool has to match its SVI exactly.
  
-![DHCP Server Pools](screenshots/dhcp-pools.png)
+<img width="943" height="634" alt="image" src="https://github.com/user-attachments/assets/7d57b423-ccaa-454b-813f-c784a2547c83" />
  
 ## Clients and Testing
  
 I set every PC to DHCP. Each one pulled an address from the subnet matching the VLAN of the port it was plugged into.
  
-![PC with DHCP Address](screenshots/pc-dhcp.png)
- 
+<img width="501" height="254" alt="image" src="https://github.com/user-attachments/assets/0e2dd2eb-c096-4ecf-9cd6-fc7aed2d1b4f" />
+
 Pinging between PCs on different VLANs confirmed that inter-VLAN routing on the 3650 was working.
  
-![Ping Between Subnets](screenshots/ping-subnets.png)
+<img width="1425" height="558" alt="image" src="https://github.com/user-attachments/assets/39107b48-27b1-4d7d-b01b-d449aa1b2950" />
+
  
 ![North Wing to South Wing Ping](screenshots/ping-north-south.png)
  
