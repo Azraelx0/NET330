@@ -17,6 +17,7 @@ The base network was 10.20.0.0/16. I used VLSM and assigned the largest subnets 
  
 - The 300-host VLANs each got a /23 (510 usable).
 - The 150-host VLANs each got a /24 (254 usable).
+
 | VLAN | Name | Network | Subnet Mask | Host Range | Gateway | DHCP Pool |
 | --- | --- | --- | --- | --- | --- | --- |
 | 10 | Clinic | 10.20.0.0/23 | 255.255.254.0 | 10.20.0.1 - 10.20.1.254 | 10.20.0.1 | 10.20.0.11 - 10.20.1.254 |
