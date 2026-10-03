@@ -1,6 +1,6 @@
 # NET-330 Lab 5-1: Community Healthcare Network
  
-**Packet Tracer file:** [NET-330-Lab-5-1.pkt](LINK-TO-PKT-FILE)
+**Packet Tracer file:** [NET-330-Lab-5-1.pkt](NET-330-Lab-5-1.pkt)
  
 ## Overview
  
