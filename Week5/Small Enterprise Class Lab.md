@@ -40,7 +40,7 @@ I placed the 3650 at the top as Hospital-Router, which handles both the border a
 - **Data-Center-Core** connects the DHCP, DNS, and web servers.
 The 3650 has no power supply by default, so I had to add the AC power module in the Physical tab before any of its ports would come up.
  
-![Packet Tracer Workspace](screenshots/workspace.png)
+![Packet Tracer Workspace](<img width="1938" height="724" alt="image" src="https://github.com/user-attachments/assets/08c8022f-eecd-4b66-a3de-da4306e7d453" />)
  
 ## Hospital-Router Configuration
  
