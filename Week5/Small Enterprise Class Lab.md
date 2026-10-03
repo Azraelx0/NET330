@@ -148,14 +148,11 @@ The server picks the correct pool by matching the gateway address the router for
  
 I set every PC to DHCP. Each one pulled an address from the subnet matching the VLAN of the port it was plugged into.
  
-<img width="501" height="254" alt="image" src="https://github.com/user-attachments/assets/0e2dd2eb-c096-4ecf-9cd6-fc7aed2d1b4f" />
+<img width="696" height="309" alt="image" src="https://github.com/user-attachments/assets/bd0eca4f-8107-4d09-b399-84b3bdfe51fd" />
 
 Pinging between PCs on different VLANs confirmed that inter-VLAN routing on the 3650 was working.
  
 <img width="1425" height="558" alt="image" src="https://github.com/user-attachments/assets/39107b48-27b1-4d7d-b01b-d449aa1b2950" />
-
- 
-![North Wing to South Wing Ping](screenshots/ping-north-south.png)
  
 ## DNS Server
  
@@ -168,11 +165,16 @@ The DNS server was set statically to 10.20.6.11, and I turned the DNS service on
 | web.twelve.com | A | 10.20.6.12 |
  
 The DHCP pools already hand out 10.20.6.11 as the DNS server, so clients could resolve names right away. I tested this with `nslookup` and by pinging the servers by name.
- 
-![DNS Records](screenshots/dns-records.png)
- 
-![DNS Resolution](screenshots/dns-resolution.png)
- 
+
+DNS Records:
+
+<img width="701" height="406" alt="image" src="https://github.com/user-attachments/assets/7afdfae9-bd63-41a8-b935-550d016f2058" />
+
+DNS Resolution:
+
+<img width="487" height="505" alt="image" src="https://github.com/user-attachments/assets/e6c4d507-c1b8-4267-bb2a-d6a23f58f680" />
+
+
 ## Bonus
  
 ### South Wing and Counseling Center
