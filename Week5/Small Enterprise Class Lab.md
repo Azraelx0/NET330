@@ -150,8 +150,8 @@ I set every PC to DHCP. Each one pulled an address from the subnet matching the 
  
 <img width="696" height="309" alt="image" src="https://github.com/user-attachments/assets/bd0eca4f-8107-4d09-b399-84b3bdfe51fd" />
 
-Pinging between PCs on different VLANs confirmed that inter-VLAN routing on the 3650 was working.
- 
+Pinging between PCs on different VLANs:
+
 <img width="1425" height="558" alt="image" src="https://github.com/user-attachments/assets/39107b48-27b1-4d7d-b01b-d449aa1b2950" />
  
 ## DNS Server
@@ -174,20 +174,18 @@ DNS Resolution:
 
 <img width="487" height="505" alt="image" src="https://github.com/user-attachments/assets/e6c4d507-c1b8-4267-bb2a-d6a23f58f680" />
 
-
 ## Bonus
  
 ### South Wing and Counseling Center
  
 South-Wing was configured the same way as North-Wing. Counseling-Center connects to South-Core and uses VLAN 40. Its PCs received 10.20.7.x addresses and could ping clients in the other wings.
  
-![Counseling PC DHCP](screenshots/counseling-dhcp.png)
- 
-![Counseling Ping](screenshots/counseling-ping.png)
- 
+<img width="701" height="337" alt="image" src="https://github.com/user-attachments/assets/a0e4b3be-0fcb-470f-b99c-64b63fb89322" />
+
+<img width="1232" height="366" alt="image" src="https://github.com/user-attachments/assets/becff2b9-5a27-48b1-b412-a2cdbd3aa772" />
+
 ### Web Server
  
-I added a web server at 10.20.6.12 with HTTP enabled, along with an A record for web.twelve.com. Browsing to http://web.twelve.com from a client loaded the page.
+I added a web server at 10.20.6.12 with HTTP/HTTPS enabled, along with an A record for web.twelve.com. Browsing to http://web.twelve.com from a client loaded the page.
  
-![Web Server in Browser](screenshots/web-browser.png)
-
+<img width="698" height="350" alt="image" src="https://github.com/user-attachments/assets/bad42890-b51b-43cd-b033-1afa6340b6c0" />
