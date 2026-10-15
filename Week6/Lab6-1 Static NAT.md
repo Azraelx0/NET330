@@ -65,7 +65,7 @@ R1(config-if)# ip nat outside
 R1(config-if)# exit
 ```
 
-The **inside** interface faces the private network; the **outside** interface faces the public network.
+The **inside** interface faces the private network and the **outside** interface faces the public network.
 
 ## Step 5: Create the Static NAT Rule
 
