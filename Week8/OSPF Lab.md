@@ -1,0 +1,127 @@
+<img width="454" height="384" alt="image" src="https://github.com/user-attachments/assets/1daf33c3-7a29-43be-a576-376220921789" />
+# NET-330 Lab: Configuring OSPF in Packet Tracer
+
+## Overview
+
+In this lab I set up OSPF (Open Shortest Path First) on four Cisco 2911 routers so that two PCs on different networks could talk to each other. OSPF is a dynamic routing protocol: instead of typing in every route by hand, the routers share information about the networks they're connected to and build their routing tables automatically.
+
+**Topology:**
+
+- **Border-Router1**, connected to the Data Center router
+- **DataCenter-Router3**, the hub connecting all the other routers
+- **East-Router2**, connected to the East LAN (East-Switch, East-PC)
+- **West-Router4**, connected to the West LAN (West-Switch, West-PC)
+
+## IP Addressing
+
+All networks use `10.7.x.x` (X = 7).
+
+| Network | Network Address | Mask | Router IPs | Other Devices |
+|---|---|---|---|---|
+| Border ↔ DataCenter | 10.7.1.0 /29 | 255.255.255.248 | Border: 10.7.1.1, DC: 10.7.1.2 | |
+| East ↔ DataCenter | 10.7.1.20 /30 | 255.255.255.252 | East: 10.7.1.21, DC: 10.7.1.22 | |
+| DataCenter ↔ West | 10.7.1.32 /30 | 255.255.255.252 | DC: 10.7.1.33, West: 10.7.1.34 | |
+| East LAN | 10.7.20.0 /24 | 255.255.255.0 | East: 10.7.20.1 | East-PC: 10.7.20.10 |
+| West LAN | 10.7.40.0 /24 | 255.255.255.0 | West: 10.7.40.1 | West-PC: 10.7.40.10 |
+
+The router-to-router links use small /30 subnets because only two devices sit on each link. A /30 gives exactly two usable addresses: the "gateway" router gets the first one and the other router gets the second.
+
+## Step 1: Set the Hostname
+
+Each router gets my name in its hostname to show the work is mine.
+
+```
+enable
+configure terminal
+hostname YourName-EastRouter2
+```
+
+- `enable` enters privileged mode.
+- `configure terminal` enters global configuration mode, where changes are made.
+- `hostname` renames the router.
+
+## Step 2: Assign IP Addresses to Interfaces
+
+Example from East-Router2:
+
+```
+interface g0/0
+ ip address 10.7.1.21 255.255.255.252
+ no shutdown
+interface g0/1
+ ip address 10.7.20.1 255.255.255.0
+ no shutdown
+```
+
+- `interface g0/0` selects the port to configure. `g0/0` is short for `GigabitEthernet0/0`.
+- `ip address` gives the port an IP address and subnet mask.
+- `no shutdown` turns the port on. Router ports are off by default.
+
+The same steps were repeated on every router using the addresses in the table above.
+
+## Step 3: Configure the PCs
+
+On each PC, I went to **Desktop → IP Configuration** and entered a static IP, subnet mask, and default gateway:
+
+- **East-PC:** 10.7.20.10 / 255.255.255.0, gateway 10.7.20.1
+- **West-PC:** 10.7.40.10 / 255.255.255.0, gateway 10.7.40.1
+
+The default gateway is the router's LAN address. The PC sends any traffic meant for another network there.
+
+## Step 4: Configure OSPF
+
+Example from East-Router2:
+
+```
+router ospf 1
+ network 10.7.1.20 0.0.0.3 area 0
+ network 10.7.20.0 0.0.0.255 area 0
+```
+
+- `router ospf 1` starts OSPF. The `1` is a process ID that only matters on this router.
+- `network <address> <wildcard> area 0` tells OSPF which directly connected networks to advertise. It also turns OSPF on for any interface in that range.
+- The **wildcard mask** is the opposite of the subnet mask. For example, `255.255.255.252` becomes `0.0.0.3`.
+- **Area 0** is the backbone area. All routers in this lab are in it.
+
+Each router got a `network` line for every network it is directly connected to.
+
+## Step 5: Save the Configuration
+
+```
+write memory
+```
+
+This saves the running config so it survives a reboot.
+
+## Verification Commands
+
+| Command | What it shows |
+|---|---|
+| `show ip interface brief` | Each interface, its IP, and whether it's up |
+| `show ip ospf neighbor` | The OSPF neighbors this router has found |
+| `show ip route` | The routing table. Routes marked `O` were learned through OSPF, and `C` means directly connected. |
+| `ping` | Tests whether one device can reach another |
+
+## Deliverables
+
+### 1. Successful Ping: East-PC to West-PC
+
+![East-PC pinging West-PC](screenshots/ping-east-to-west.png)
+
+### 2. `show ip route` on DataCenter-Router3
+
+The East (10.7.20.0) and West (10.7.40.0) networks show up as `O` routes, meaning they were learned through OSPF.
+
+![DataCenter-Router3 routing table](screenshots/datacenter-route.png)
+
+### 3. `show ip route` on East-Router2
+
+![East-Router2 routing table](screenshots/east-route.png)
+
+### 4. `show ip route` on West-Router4
+
+![West-Router4 routing table](screenshots/west-route.png)
+
+## Reflection
+
+OSPF made it easy to connect all the networks: each router only needed to know about its own networks, and OSPF shared that information with the others. The main things to watch for were using the correct wildcard masks, remembering `no shutdown` on each interface, and making sure the PCs had the right default gateway.
