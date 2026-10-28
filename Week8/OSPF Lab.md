@@ -120,12 +120,10 @@ write memory
 
 ## Step 2: Configure the PCs
 
-On each PC, I went to **Desktop → IP Configuration** and entered a static IP, subnet mask, and default gateway:
+On each PC, I went to **Desktop -> IP Configuration** and entered a static IP, subnet mask, and default gateway:
 
 - **East-PC:** 10.7.20.10 / 255.255.255.0, gateway 10.7.20.1
 - **West-PC:** 10.7.40.10 / 255.255.255.0, gateway 10.7.40.1
-
-The default gateway is the router's LAN address. The PC sends any traffic meant for another network there.
 
 ## Verification Commands
 
