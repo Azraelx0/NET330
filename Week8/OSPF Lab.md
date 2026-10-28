@@ -11,6 +11,8 @@ In this lab I set up OSPF (Open Shortest Path First) on four Cisco 2911 routers 
 - **East-Router2**, connected to the East LAN (East-Switch, East-PC)
 - **West-Router4**, connected to the West LAN (West-Switch, West-PC)
 
+<img width="724" height="569" alt="image" src="https://github.com/user-attachments/assets/1f7a79d0-80e9-44fd-a73c-49713b073138" />
+
 ## IP Addressing
 
 All networks use `10.7.x.x` (X = 7).
