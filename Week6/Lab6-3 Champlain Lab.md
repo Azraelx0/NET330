@@ -7,7 +7,7 @@ Configure host addressing, then set up NAT on the **CC Border Router** so that:
 2. The BT server can reach the Ireland Pub Web server through a public address (**Static NAT**).
 
 ## Completed PKT File
-
+[Lab 6-3 Packet Tracer File](<NET-330 NAT Lab6-3 Starter File.pkt>) 
 
 ## Subnets
 
