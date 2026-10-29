@@ -8,7 +8,7 @@ Configure host addressing, then set up NAT on the **CC Border Router** so that:
 
 ## Completed PKT File
 
-[Lab 6-3 Packet Tracer File](<NET-330 NAT Lab6-3 Starter File.pkt>)
+[Lab 8-1 Packet Tracer File](<NET-330-LabOSPF-Starter-Caden1.pkt>)
 
 ## Subnets
 
