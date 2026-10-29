@@ -13,7 +13,7 @@ In this lab I set up OSPF (Open Shortest Path First) on four Cisco 2911 routers 
 
 <img width="724" height="569" alt="image" src="https://github.com/user-attachments/assets/1f7a79d0-80e9-44fd-a73c-49713b073138" />
 
-**Completed PKT File:** [Lab 8-1 Packet Tracer File](<NET-330-LabOSPF-Starter-Caden1.pkt>)
+**Completed PKT File:** [Lab 8-1 Packet Tracer File](<NET-330-Lab-OSPF-Starter-Caden1.pkt>)
 
 ## IP Addressing
 
