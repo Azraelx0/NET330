@@ -88,7 +88,7 @@ This is the same idea as Montreal: the Fa0/0 interface faces the core switch on 
 show controllers s0/1/0
 ```
 
-On a serial link, one side (the DCE) has to provide the clock. Running this on both routers showed that **MTL-Router was the DCE** and already had a clock rate of 2000000 set by Packet Tracer, while **BTV-Router was the DTE** and was detecting the clock. Because of that, I didn't need to add a `clock rate` command myself. Both sides showed the line protocol coming up.
+On a serial link, one side (the DCE) has to provide the clock. Running this on both routers showed that **MTL-Router was the DCE** and already had a clock rate of 2000000 set by Packet Tracer, while **BTV-Router was the DTE** and was detecting the clock. Because of that, I didn't need to add a `clock rate` command myself.
 
 ### Testing the link
 
