@@ -1,4 +1,4 @@
-# NET-330: Build a Network Challenge 2 (BGP)
+# NET-330: Build a Network Challenge (Part 2 BPG)
 
 ## Overview
 
