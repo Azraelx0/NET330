@@ -10,7 +10,7 @@ Course in progress.
 |---|---|---|
 | Week 1 | Resetting a Cisco Device | Password recovery and factory reset on Catalyst switches / routers |
 | [Week 2](./Week2) | Physical Router Build & School Network Design | Hands-on router configuration, subnetting a `/16` for a multi-department school |
-| Week 3 | DHCP Server | Centralized DHCP across multiple subnets, IP helper / relay |
+| [Week 3](./Week3) | DHCP Server | Centralized DHCP across multiple subnets, IP helper / relay |
 | [Week 4](./Week4) | Small Enterprise Network | Three-site hospital network with multilayer switches at distribution and inter-VLAN routing |
 | [Week 5](./Week5) | Community Healthcare Network | Layered design for a healthcare facility with a 3650 multilayer switch as the router, VLANs, and DHCP relay |
 | [Week 6](./Week6) | NAT | Static NAT, PAT, and a combined border-router NAT scenario |
