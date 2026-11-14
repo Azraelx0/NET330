@@ -15,7 +15,7 @@ In this lab I set up OSPF (Open Shortest Path First) on four Cisco 2911 routers 
 
 ## Completed PKT File 
 
-[Lab 8-1 Packet Tracer File](<NET-330-Lab-OSPF-Starter-Caden1.pkt>)
+[Lab 8-1 Packet Tracer File](<NET-330-Lab-OSPF-Starter.pkt>)
 
 ## IP Addressing
 
