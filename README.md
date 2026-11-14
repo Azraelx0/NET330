@@ -2,6 +2,8 @@
 
 Lab journals from an enterprise networking course centered on Cisco routing and switching. Work was done on physical Cisco hardware and in Packet Tracer. Labs build on each other over the semester, starting with basic device configuration and ending with multi-site enterprise designs connected over BGP. Each week's folder has a writeup covering the design, the configuration, and the verification steps. Packet Tracer (`.pkt`) files are included where available.
 
+Course in progress.
+
 ## Contents
 
 | Week | Lab | Topics |
