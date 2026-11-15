@@ -10,3 +10,7 @@ CC-R routing table
 MC-R routing table
 
 <img width="532" height="316" alt="image" src="https://github.com/user-attachments/assets/5a49c7b3-551b-43f3-a70f-205d2311aa2e" />
+
+Ping from Champlain Host to Middlebury Host
+
+<img width="1400" height="707" alt="image" src="https://github.com/user-attachments/assets/773f86fb-2559-42dc-8d48-ed198997c5c3" />
