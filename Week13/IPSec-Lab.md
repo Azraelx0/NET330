@@ -91,7 +91,7 @@ Static IPs set under **Desktop > IP Configuration**.
 Confirms the public path works before building the VPN.
 
 ```
-champ-router# ping 140.230.18.2     ! should succeed
+champ-router# ping 140.230.18.2
 ```
 
 **Screenshot: Successful public ping (Champlain to Middlebury)**
