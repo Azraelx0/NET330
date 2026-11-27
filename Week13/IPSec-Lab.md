@@ -192,11 +192,11 @@ ping 192.168.25.50
 ping 172.16.84.100
 ```
 
-
-
 **Screenshot: Server-to-server pings succeeding**
 
-![Server pings]()
+<img width="448" height="456" alt="image" src="https://github.com/user-attachments/assets/3351eafd-7026-4d23-8aec-af943c5827ee" />
+
+<img width="449" height="367" alt="image" src="https://github.com/user-attachments/assets/81c1b807-bb69-4748-94da-c06c68fd40a0" />
 
 **On both routers:**
 ```
@@ -204,10 +204,10 @@ show crypto ipsec sa
 ```
 Look for non-zero `#pkts encaps/encrypt` and `#pkts decaps/decrypt` counters, plus inbound and outbound ESP SAs.
 
-**Screenshot: `show crypto ipsec sa` on Champlain Router (full output)**
+**Screenshot: `show crypto ipsec sa` on Champlain Router**
 
-![Champlain IPsec SA]()
+<img width="541" height="336" alt="image" src="https://github.com/user-attachments/assets/f71d858f-a49e-4f3a-83c2-1d7e107d38d1" />
 
-**Screenshot: `show crypto ipsec sa` on Middlebury Router (full output)**
+**Screenshot: `show crypto ipsec sa` on Middlebury Router**
 
-![Middlebury IPsec SA]()
+<img width="552" height="338" alt="image" src="https://github.com/user-attachments/assets/8f7b0979-70e5-41e3-8449-a7fcbdddd1d5" />
