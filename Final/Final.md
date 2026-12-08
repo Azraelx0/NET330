@@ -709,7 +709,7 @@ The North and South edge switches use the same port layout as the Main Campus: F
 
 ## Step 7: ISP Links to North and South
 
-The ISP gets two new interfaces, one for each remote site. It doesn't need any routes because all three public networks are directly connected to it. It also never learns about any 172.16.x.x networks, which is the whole reason NAT is needed later.
+The ISP gets two new interfaces, one for each remote site. It doesn't need any routes for normal traffic because all three public networks are directly connected to it. (It does end up needing one host route for the static NAT address, covered in Step 13.) It also never learns about any 172.16.x.x networks, which is the whole reason NAT is needed later.
 
 ```
 enable
@@ -1117,7 +1117,8 @@ Static IP 172.16.13.6, mask 255.255.255.0, gateway 172.16.13.1. HTTP is on by de
 
 - `ip nat inside` marks an interface as facing the private network, and `ip nat outside` marks one as facing the public network. NAT only translates traffic moving between an inside and an outside interface.
 - `ip nat inside source static <private IP> <public IP>` creates the permanent mapping. Anything sent to 152.16.10.10 gets forwarded to 172.16.13.6.
-- I picked 152.16.10.10 because it's in the same /24 as Main-Border's G0/1. The ISP sees it as part of a directly connected network and doesn't need a route. This is the reason I used a /24 on the ISP link back in Part 1 instead of a /30.
+- I picked 152.16.10.10 because it's in the same /24 as Main-Border's G0/1. This is the reason I used a /24 on the ISP link back in Part 1 instead of a /30.
+- On real IOS, the ISP would just ARP for 152.16.10.10 and Main-Border would answer for it. Packet Tracer doesn't do that, so my first browser test from North timed out with "Destination host unreachable" coming from the ISP. The fix was a host route on the ISP that sends 152.16.10.10 straight to Main-Border (see below).
 
 ```
 enable
@@ -1128,6 +1129,18 @@ interface g0/1
  ip nat outside
 exit
 ip nat inside source static 172.16.13.6 152.16.10.10
+end
+copy run start
+```
+
+### ISP Host Route
+
+`ip route 152.16.10.10 255.255.255.255 152.16.10.1` is a host route. The /32 mask (`255.255.255.255`) means it matches only that one address. It tells the ISP to hand anything for 152.16.10.10 to Main-Border, which then translates it to the web server.
+
+```
+enable
+configure terminal
+ip route 152.16.10.10 255.255.255.255 152.16.10.1
 end
 copy run start
 ```
