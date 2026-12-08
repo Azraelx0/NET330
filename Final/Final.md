@@ -23,7 +23,9 @@ Only the main campus is fully configured in Part 1. North and South are placed i
 
 **ISP** (Cisco 2911): stands in for the internet
 
-<!-- Screenshot: full topology -->
+As of part 1:
+
+<img width="1537" height="685" alt="image" src="https://github.com/user-attachments/assets/1a85046a-5086-448e-b8bb-e1ed62fb0148" />
 
 ## Completed PKT File
 
@@ -35,7 +37,7 @@ Only the main campus is fully configured in Part 1. North and South are placed i
 
 ## IP Addressing
 
-All internal networks use the private range `172.16.0.0/16`. I used VLSM and handed out the biggest subnets first so nothing would overlap. Each VLAN got the smallest subnet that still fits the number of IPs it needs:
+All internal networks use the private range `172.16.0.0/16`. I used VLSM and created the biggest subnets first so nothing would overlap. Each VLAN got the smallest subnet that still fits the number of IPs it needs:
 
 - 600 IPs needs a /22 (1022 usable)
 - 400 IPs needs a /23 (510 usable)
@@ -611,21 +613,21 @@ On the Backbone VLAN, some neighbors show as **2WAY/DROTHER** instead of FULL. T
 
 Central should list all three other routers (1.1.1.1, 3.3.3.3, and 4.4.4.4).
 
-<!-- Screenshot: show ip ospf neighbor on Main-Central-Dist -->
+<img width="551" height="119" alt="image" src="https://github.com/user-attachments/assets/0acd3670-416a-4787-b1a0-cef599d962db" />
 
 ### 2. OSPF Authentication
 
-<!-- Screenshot: show ip ospf interface vlan 100 showing "Message digest authentication enabled" -->
+<img width="447" height="369" alt="image" src="https://github.com/user-attachments/assets/0d156c6c-74f4-4f03-96ec-88bc8934c2e0" />
 
 ### 3. Routing Tables on the Distribution Switches
 
 East and West should see the Data Center networks and each other's local VLANs as `O` routes, plus the `O*E2` default route.
 
-<!-- Screenshot: show ip route on Main-Central-Dist -->
+<img width="593" height="358" alt="image" src="https://github.com/user-attachments/assets/1d5d5a41-b4fd-4a49-9069-24f2ccafdf27" />
 
-<!-- Screenshot: show ip route on Main-East-Dist -->
+<img width="585" height="344" alt="image" src="https://github.com/user-attachments/assets/2191cfa2-09a9-4233-8e40-005a3e53a573" />
 
-<!-- Screenshot: show ip route on Main-West-Dist -->
+<img width="595" height="344" alt="image" src="https://github.com/user-attachments/assets/629ed546-6dd7-4ad5-ac04-19a4cf474bd6" />
 
 ### 4. Pings Between VLANs
 
@@ -638,9 +640,9 @@ East and West should see the Data Center networks and each other's local VLANs a
 
 The first ping can drop a packet or two while ARP resolves. That's normal.
 
-<!-- Screenshot: Psych East pings -->
+<img width="434" height="549" alt="image" src="https://github.com/user-attachments/assets/7b4cead5-2105-48e1-941d-de20dc8d457b" />
 
-<!-- Screenshot: Clinic West pings -->
+<img width="444" height="547" alt="image" src="https://github.com/user-attachments/assets/85b8b31e-cfa0-4d13-83c0-34da57091596" />
 
 ---
 
