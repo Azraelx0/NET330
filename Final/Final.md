@@ -1248,12 +1248,12 @@ This is the final test for the whole project. A North workstation opens the web 
 
 **Screenshot: North Clinic browser on the Main web page**
 
-<!-- Screenshot: North Clinic Desktop -> Web Browser at http://152.16.10.10 showing the Main-Web page -->
+<img width="703" height="341" alt="image" src="https://github.com/user-attachments/assets/ed7e6f01-03ff-4b58-bcc9-bb972b7f460a" />
 
 **Screenshot: South Guest browser on the Main web page**
 
-<!-- Screenshot: South Guest Desktop -> Web Browser at http://152.16.10.10 showing the Main-Web page -->
+<img width="704" height="348" alt="image" src="https://github.com/user-attachments/assets/f29ba6bb-e214-46b2-a949-f183f68388d4" />
 
 **Screenshot: Static NAT entry on Main-Border**
 
-<!-- Screenshot: show ip nat translations on Main-Border right after the browser test, showing the static line 152.16.10.10 to 172.16.13.6 plus the tcp entries from 89.25.202.1 or 212.232.16.1 -->
+<img width="562" height="105" alt="image" src="https://github.com/user-attachments/assets/9c6deb67-b86b-4158-b697-b2224b4908ac" />
