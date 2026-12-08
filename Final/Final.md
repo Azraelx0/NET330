@@ -23,6 +23,10 @@ Only the main campus is fully configured in Part 1. North and South are placed i
 
 **ISP** (Cisco 2911): stands in for the internet
 
+Final topology after Part 2:
+
+<img width="2423" height="932" alt="image" src="https://github.com/user-attachments/assets/a886c32d-ca76-4f31-bdb9-7be7dd66cd69" />
+
 ## Completed PKT File
 
 [Final Project Packet Tracer File](<NET-330-Final.pkt>)
@@ -31,7 +35,7 @@ Only the main campus is fully configured in Part 1. North and South are placed i
 
 # Part 1
 
-## Topology at the end of part 1
+Topology at the end of Part 1. The main campus is fully built, and North and South are placed but not connected yet.
 
 <img width="1537" height="685" alt="image" src="https://github.com/user-attachments/assets/1a85046a-5086-448e-b8bb-e1ed62fb0148" />
 
@@ -645,6 +649,611 @@ The first ping can drop a packet or two while ARP resolves. That's normal.
 
 ---
 
+
 # Part 2
 
-*Coming next: DHCP, routing through the ISP, static NAT, and PAT.*
+Part 2 connects North and South to the ISP and adds the services the hospital needs to actually use the network: DHCP at every site, routing through the ISP, static NAT so a Main Campus web server can be reached from the internet, and PAT so every workstation can get out.
+
+## Part 2 Addressing
+
+### Public Links to the ISP
+
+Each border device got the .1 address on its public network, and the ISP got .2 on all three.
+
+| Link | Border Side | ISP Side |
+|---|---|---|
+| Main | Main-Border G0/1: 152.16.10.1 /24 | ISP G0/0: 152.16.10.2 /24 |
+| South | South-Border-Dist VLAN 1: 212.232.16.1 /24 | ISP G0/1: 212.232.16.2 /24 |
+| North | North-Border-Dist VLAN 1: 89.25.202.1 /24 | ISP G0/2: 89.25.202.2 /24 |
+
+### New Servers
+
+| Server | VLAN | IP Address | Subnet Mask | Default Gateway | Purpose |
+|---|---|---|---|---|---|
+| Main-DHCP | 60 Production | 172.16.13.5 | 255.255.255.0 | 172.16.13.1 | DHCP for all Main Campus VLANs |
+| Main-Web | 60 Production | 172.16.13.6 | 255.255.255.0 | 172.16.13.1 | Web server, static NAT to 152.16.10.10 |
+| North-DHCP | 210 Clinic | 172.16.19.5 | 255.255.255.0 | 172.16.19.1 | DHCP for North |
+| South-DHCP | 110 Clinic | 172.16.16.5 | 255.255.255.0 | 172.16.16.1 | DHCP for South |
+
+### New Workstations
+
+Each remote site got one PC on Clinic and one on Guest. The assignment asks for a pool on each of those VLANs, so I needed a PC on each to prove both pools work. Building Control doesn't have a pool, so it didn't get a PC.
+
+| PC | Edge Switch Port | VLAN |
+|---|---|---|
+| North Clinic | North-Edge Fa0/3 | 210 Clinic |
+| North Guest | North-Edge Fa0/7 | 220 Guest |
+| South Clinic | South-Edge Fa0/3 | 110 Clinic |
+| South Guest | South-Edge Fa0/7 | 120 Guest |
+
+## Part 2 Cabling
+
+| From | Port | To | Port | Cable |
+|---|---|---|---|---|
+| ISP | G0/1 | South-Border-Dist | G0/1 | Straight-Through |
+| ISP | G0/2 | North-Border-Dist | G0/1 | Straight-Through |
+| South-Border-Dist | Fa0/1 | South-Edge | Fa0/1 | Cross-Over |
+| North-Border-Dist | Fa0/1 | North-Edge | Fa0/1 | Cross-Over |
+| Main-DC-Edge | Fa0/3 | Main-DHCP | Fa0 | Straight-Through |
+| Main-DC-Edge | Fa0/4 | Main-Web | Fa0 | Straight-Through |
+| North-Edge | Fa0/2 | North-DHCP | Fa0 | Straight-Through |
+| North-Edge | Fa0/3 | North Clinic PC | Fa0 | Straight-Through |
+| North-Edge | Fa0/7 | North Guest PC | Fa0 | Straight-Through |
+| South-Edge | Fa0/2 | South-DHCP | Fa0 | Straight-Through |
+| South-Edge | Fa0/3 | South Clinic PC | Fa0 | Straight-Through |
+| South-Edge | Fa0/7 | South Guest PC | Fa0 | Straight-Through |
+
+The North and South edge switches use the same port layout as the Main Campus: Fa0/2 - 6 Clinic, Fa0/7 - 11 Guest, and Fa0/12 - 16 BldgControl. Main-DC-Edge Fa0/3 and Fa0/4 were already Production ports from Part 1, so the two new Main servers didn't need any switch changes.
+
+---
+
+## Step 7: ISP Links to North and South
+
+The ISP gets two new interfaces, one for each remote site. It doesn't need any routes because all three public networks are directly connected to it. It also never learns about any 172.16.x.x networks, which is the whole reason NAT is needed later.
+
+```
+enable
+configure terminal
+interface g0/1
+ description To South-Border-Dist
+ ip address 212.232.16.2 255.255.255.0
+ no shutdown
+interface g0/2
+ description To North-Border-Dist
+ ip address 89.25.202.2 255.255.255.0
+ no shutdown
+end
+copy run start
+```
+
+---
+
+## Step 8: North and South Border/Distribution Switches
+
+At each remote site one 3560 does everything: it routes between the local VLANs and acts as the border router to the ISP.
+
+**Notes:**
+
+- A 3560 port can't hold an IP address directly. The port facing the ISP is left as an access port in **VLAN 1**, and the public IP goes on `interface vlan 1` instead. The VLAN 1 SVI is shut down by default, so it needs `no shutdown`.
+- `switchport trunk allowed vlan 210,220,230` keeps VLAN 1 off the trunk to the edge switch. Without it, the public VLAN would be carried into the building.
+- The default route points at the ISP's address on the shared network, same as Main-Border.
+
+### North-Border-Dist
+
+```
+enable
+configure terminal
+hostname North-Border-Dist
+no ip domain-lookup
+ip routing
+vtp mode transparent
+vlan 210
+ name Clinic
+vlan 220
+ name Guest
+vlan 230
+ name BldgControl
+exit
+interface fa0/1
+ description Trunk to North-Edge
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 210,220,230
+interface g0/1
+ description To ISP G0/2
+ switchport mode access
+ switchport access vlan 1
+interface vlan 1
+ description Public link to ISP
+ ip address 89.25.202.1 255.255.255.0
+ no shutdown
+interface vlan 210
+ ip address 172.16.19.1 255.255.255.0
+ no shutdown
+interface vlan 220
+ ip address 172.16.20.1 255.255.255.0
+ no shutdown
+interface vlan 230
+ ip address 172.16.21.1 255.255.255.0
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 89.25.202.2
+end
+copy run start
+```
+
+### South-Border-Dist
+
+Same as North, using South's VLANs and addresses.
+
+```
+enable
+configure terminal
+hostname South-Border-Dist
+no ip domain-lookup
+ip routing
+vtp mode transparent
+vlan 110
+ name Clinic
+vlan 120
+ name Guest
+vlan 130
+ name BldgControl
+exit
+interface fa0/1
+ description Trunk to South-Edge
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 110,120,130
+interface g0/1
+ description To ISP G0/1
+ switchport mode access
+ switchport access vlan 1
+interface vlan 1
+ description Public link to ISP
+ ip address 212.232.16.1 255.255.255.0
+ no shutdown
+interface vlan 110
+ ip address 172.16.16.1 255.255.255.0
+ no shutdown
+interface vlan 120
+ ip address 172.16.17.1 255.255.255.0
+ no shutdown
+interface vlan 130
+ ip address 172.16.18.1 255.255.255.0
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 212.232.16.2
+end
+copy run start
+```
+
+---
+
+## Step 9: North and South Edge Switches
+
+These are set up the same way as the Main Campus edge switches, just with the remote site's VLAN numbers.
+
+### North-Edge
+
+```
+enable
+configure terminal
+hostname North-Edge
+no ip domain-lookup
+vtp mode transparent
+vlan 210
+ name Clinic
+vlan 220
+ name Guest
+vlan 230
+ name BldgControl
+exit
+interface fa0/1
+ description Trunk to North-Border-Dist
+ switchport mode trunk
+interface range fa0/2 - 6
+ switchport mode access
+ switchport access vlan 210
+ spanning-tree portfast
+interface range fa0/7 - 11
+ switchport mode access
+ switchport access vlan 220
+ spanning-tree portfast
+interface range fa0/12 - 16
+ switchport mode access
+ switchport access vlan 230
+ spanning-tree portfast
+end
+copy run start
+```
+
+### South-Edge
+
+```
+enable
+configure terminal
+hostname South-Edge
+no ip domain-lookup
+vtp mode transparent
+vlan 110
+ name Clinic
+vlan 120
+ name Guest
+vlan 130
+ name BldgControl
+exit
+interface fa0/1
+ description Trunk to South-Border-Dist
+ switchport mode trunk
+interface range fa0/2 - 6
+ switchport mode access
+ switchport access vlan 110
+ spanning-tree portfast
+interface range fa0/7 - 11
+ switchport mode access
+ switchport access vlan 120
+ spanning-tree portfast
+interface range fa0/12 - 16
+ switchport mode access
+ switchport access vlan 130
+ spanning-tree portfast
+end
+copy run start
+```
+
+---
+
+## Step 10: Routing Through the ISP
+
+With the ISP links up and a default route on every border device, the three sites can reach each other's public addresses. I tested from each border device by pinging the ISP on its shared network and then the other two borders.
+
+| From | Ping |
+|---|---|
+| Main-Border | 152.16.10.2, 212.232.16.1, 89.25.202.1 |
+| North-Border-Dist | 89.25.202.2, 152.16.10.1, 212.232.16.1 |
+| South-Border-Dist | 212.232.16.2, 152.16.10.1, 89.25.202.1 |
+
+These pings work before NAT because they come from the public interface addresses. The internal PCs can't get out yet since the ISP has no idea where 172.16.x.x is.
+
+**Screenshot: Main-Border pinging North and South public IPs**
+
+<img width="509" height="219" alt="image" src="https://github.com/user-attachments/assets/936d3b8d-0167-4029-aefc-dfcf8ea61e20" />
+
+**Screenshot: North-Border-Dist pinging Main and South public IPs**
+
+<img width="504" height="213" alt="image" src="https://github.com/user-attachments/assets/75cd1060-0ad9-4fb6-9c79-4bacff554ac7" />
+
+**Screenshot: Default route on a remote border**
+
+<img width="574" height="271" alt="image" src="https://github.com/user-attachments/assets/fdbe03ad-1f33-4351-8450-fb67b9a4c394" />
+
+---
+
+## Step 11: DHCP for the Main Campus
+
+### Main-DHCP Server
+
+The DHCP server lives on the Production VLAN in the Data Center and hands out addresses for every Main Campus VLAN.
+
+1. Under **Desktop -> IP Configuration**, I set a static IP of 172.16.13.5, mask 255.255.255.0, and gateway 172.16.13.1. The gateway matters here because the server has to send replies back to VLANs on other subnets.
+2. Under **Services -> DHCP**, I turned the service **On**.
+3. I selected the default **serverPool**, changed it to the Backbone values, and clicked **Save**.
+4. For every other pool I typed in the values and clicked **Add**.
+
+Every pool starts at .20 so it never hands out a gateway, server, or static address. DNS was left at 0.0.0.0 since the web test uses an IP instead of a name.
+
+| Pool Name | Default Gateway | Start IP | Subnet Mask | Max Users |
+|---|---|---|---|---|
+| serverPool (Backbone) | 172.16.10.1 | 172.16.10.20 | 255.255.255.0 | 230 |
+| Clinic | 172.16.0.1 | 172.16.0.20 | 255.255.252.0 | 1000 |
+| Guest | 172.16.4.1 | 172.16.4.20 | 255.255.252.0 | 1000 |
+| BldgControl | 172.16.8.1 | 172.16.8.20 | 255.255.254.0 | 490 |
+| Production | 172.16.13.1 | 172.16.13.20 | 255.255.255.0 | 230 |
+| Development | 172.16.14.1 | 172.16.14.20 | 255.255.255.0 | 230 |
+| HealthRecords | 172.16.15.1 | 172.16.15.20 | 255.255.255.0 | 230 |
+| Psych | 172.16.11.1 | 172.16.11.20 | 255.255.255.0 | 230 |
+| Counseling | 172.16.12.1 | 172.16.12.20 | 255.255.255.0 | 230 |
+
+Psych and Counseling aren't Central VLANs, but the Psych East and Counseling West workstations still need to get IPs from the right pool, so they got pools too.
+
+**Screenshot: Main-DHCP pool list**
+
+<img width="937" height="769" alt="image" src="https://github.com/user-attachments/assets/e754684c-35ad-4e9e-aa64-cfeb1c76e5cc" />
+
+### Helper Addresses
+
+**Notes:**
+
+- `ip helper-address <server IP>` goes on a VLAN interface and forwards DHCP requests to the server. A PC asking for an address sends a broadcast, and routers don't forward broadcasts between VLANs. The helper catches the broadcast and sends it straight to the server as a normal unicast packet.
+- When the switch forwards the request, it includes the SVI's IP. The DHCP server uses that address to pick which pool to hand out from. That's why each pool's default gateway has to exactly match its SVI.
+- The Production VLAN (60) doesn't need a helper because the server is on that VLAN and hears the broadcasts directly.
+
+**Main-Central-Dist**
+
+```
+enable
+configure terminal
+interface vlan 10
+ ip helper-address 172.16.13.5
+interface vlan 20
+ ip helper-address 172.16.13.5
+interface vlan 30
+ ip helper-address 172.16.13.5
+interface vlan 70
+ ip helper-address 172.16.13.5
+interface vlan 80
+ ip helper-address 172.16.13.5
+end
+copy run start
+```
+
+**Main-East-Dist**
+
+```
+enable
+configure terminal
+interface vlan 40
+ ip helper-address 172.16.13.5
+end
+copy run start
+```
+
+**Main-West-Dist**
+
+```
+enable
+configure terminal
+interface vlan 50
+ ip helper-address 172.16.13.5
+end
+copy run start
+```
+
+### Main Workstations
+
+I switched Clinic West, Clinic Central, Psych East, and Counseling West from static to **DHCP** under **Desktop -> IP Configuration**. Production DC kept its static IP since servers and Data Center stations are normally static anyway.
+
+| PC | Expected Range | Gateway | DHCP Server |
+|---|---|---|---|
+| Clinic West | 172.16.0.20 and up | 172.16.0.1 | 172.16.13.5 |
+| Clinic Central | 172.16.0.20 and up | 172.16.0.1 | 172.16.13.5 |
+| Psych East | 172.16.11.20 and up | 172.16.11.1 | 172.16.13.5 |
+| Counseling West | 172.16.12.20 and up | 172.16.12.1 | 172.16.13.5 |
+
+**Screenshot: Psych East DHCP address**
+
+<img width="597" height="653" alt="image" src="https://github.com/user-attachments/assets/e64721d2-501d-4e60-8190-28ab827a926a" />
+
+**Screenshot: Clinic West DHCP address**
+
+<img width="609" height="665" alt="image" src="https://github.com/user-attachments/assets/eb284630-bf2d-483f-b48b-6c371b67a70c" />
+
+---
+
+## Step 12: DHCP for North and South
+
+Each remote site has its own DHCP server on its Clinic VLAN. The default serverPool covers Clinic, and a second pool covers Guest.
+
+### North-DHCP
+
+1. Static IP 172.16.19.5, mask 255.255.255.0, gateway 172.16.19.1
+2. **Services -> DHCP -> On**
+3. Edited **serverPool** to the Clinic values and clicked **Save**
+4. Added the **NorthGuest** pool and clicked **Add**
+
+| Pool Name | Default Gateway | Start IP | Subnet Mask | Max Users |
+|---|---|---|---|---|
+| serverPool (Clinic) | 172.16.19.1 | 172.16.19.20 | 255.255.255.0 | 230 |
+| NorthGuest | 172.16.20.1 | 172.16.20.20 | 255.255.255.0 | 230 |
+
+### South-DHCP
+
+Same steps with a static IP of 172.16.16.5 and gateway 172.16.16.1.
+
+| Pool Name | Default Gateway | Start IP | Subnet Mask | Max Users |
+|---|---|---|---|---|
+| serverPool (Clinic) | 172.16.16.1 | 172.16.16.20 | 255.255.255.0 | 230 |
+| SouthGuest | 172.16.17.1 | 172.16.17.20 | 255.255.255.0 | 230 |
+
+### Helper Addresses
+
+Only the Guest VLAN needs a helper at each site since the server already sits on the Clinic VLAN.
+
+**North-Border-Dist**
+
+```
+enable
+configure terminal
+interface vlan 220
+ ip helper-address 172.16.19.5
+end
+copy run start
+```
+
+**South-Border-Dist**
+
+```
+enable
+configure terminal
+interface vlan 120
+ ip helper-address 172.16.16.5
+end
+copy run start
+```
+
+### Remote Workstations
+
+All four remote PCs were set to **DHCP**. The Guest PCs are the real test here, because they only get an address if the helper is working.
+
+| PC | Expected Range | Gateway | DHCP Server |
+|---|---|---|---|
+| North Clinic | 172.16.19.20 and up | 172.16.19.1 | 172.16.19.5 |
+| North Guest | 172.16.20.20 and up | 172.16.20.1 | 172.16.19.5 |
+| South Clinic | 172.16.16.20 and up | 172.16.16.1 | 172.16.16.5 |
+| South Guest | 172.16.17.20 and up | 172.16.17.1 | 172.16.16.5 |
+
+**Screenshot: North Guest DHCP address**
+
+<img width="585" height="656" alt="image" src="https://github.com/user-attachments/assets/ff689722-8600-4083-b799-c78617592d70" />
+
+**Screenshot: South Guest DHCP address**
+
+<img width="613" height="660" alt="image" src="https://github.com/user-attachments/assets/88a05d33-b9ac-4733-9c2a-9fb1083a2929" />
+
+---
+
+## Step 13: Static NAT for the Main Campus Web Server
+
+Static NAT is a permanent one-to-one mapping between a public IP and a private IP. It lets people on the outside start a connection to an inside server, which PAT can't do on its own.
+
+### Main-Web Server
+
+Static IP 172.16.13.6, mask 255.255.255.0, gateway 172.16.13.1. HTTP is on by default under **Services -> HTTP**. I edited `index.html` so the page clearly says it's the Main Campus web server.
+
+### Main-Border
+
+**Notes:**
+
+- `ip nat inside` marks an interface as facing the private network, and `ip nat outside` marks one as facing the public network. NAT only translates traffic moving between an inside and an outside interface.
+- `ip nat inside source static <private IP> <public IP>` creates the permanent mapping. Anything sent to 152.16.10.10 gets forwarded to 172.16.13.6.
+- I picked 152.16.10.10 because it's in the same /24 as Main-Border's G0/1. The ISP sees it as part of a directly connected network and doesn't need a route. This is the reason I used a /24 on the ISP link back in Part 1 instead of a /30.
+
+```
+enable
+configure terminal
+interface g0/0
+ ip nat inside
+interface g0/1
+ ip nat outside
+exit
+ip nat inside source static 172.16.13.6 152.16.10.10
+end
+copy run start
+```
+
+---
+
+## Step 14: PAT for All Three Sites
+
+PAT (Port Address Translation, also called NAT overload) lets every inside host share one public IP. The router keeps track of each connection with a unique port number so it knows where to send the replies.
+
+**Notes:**
+
+- `access-list 1 permit 172.16.0.0 0.0.255.255` picks which inside addresses are allowed to be translated. It uses a wildcard mask, and `0.0.255.255` covers every internal network in one line.
+- `ip nat inside source list 1 interface g0/1 overload` translates anything matching ACL 1 to G0/1's public IP. The `overload` keyword is what makes it PAT instead of one-to-one NAT.
+- On the 3560s the physical ports can't be NAT inside or outside, so the NAT settings go on the VLAN interfaces instead. The user VLANs are inside and VLAN 1 is outside.
+- Packet Tracer's 3560 rejected `ip nat inside source list 1 interface vlan 1 overload` (with or without the space), even though it's valid on real IOS. I worked around it with `ip nat pool <name> <start> <end> netmask <mask>`, which builds a pool holding just the switch's own public IP. Pointing the NAT rule at that pool with `overload` does the exact same thing.
+
+### Main-Border
+
+G0/0 and G0/1 were already set as inside and outside in Step 13, so this only needs the ACL and the PAT rule. Static NAT and PAT run side by side: the web server always uses 152.16.10.10, and everything else shares 152.16.10.1.
+
+```
+enable
+configure terminal
+access-list 1 permit 172.16.0.0 0.0.255.255
+ip nat inside source list 1 interface g0/1 overload
+end
+copy run start
+```
+
+### North-Border-Dist
+
+```
+enable
+configure terminal
+interface vlan 210
+ ip nat inside
+interface vlan 220
+ ip nat inside
+interface vlan 230
+ ip nat inside
+interface vlan 1
+ ip nat outside
+exit
+access-list 1 permit 172.16.0.0 0.0.255.255
+ip nat pool NORTH-PAT 89.25.202.1 89.25.202.1 netmask 255.255.255.0
+ip nat inside source list 1 pool NORTH-PAT overload
+end
+copy run start
+```
+
+### South-Border-Dist
+
+```
+enable
+configure terminal
+interface vlan 110
+ ip nat inside
+interface vlan 120
+ ip nat inside
+interface vlan 130
+ ip nat inside
+interface vlan 1
+ ip nat outside
+exit
+access-list 1 permit 172.16.0.0 0.0.255.255
+ip nat pool SOUTH-PAT 212.232.16.1 212.232.16.1 netmask 255.255.255.0
+ip nat inside source list 1 pool SOUTH-PAT overload
+end
+copy run start
+```
+
+---
+
+## Part 2 Verification Commands
+
+| Command | What it shows |
+|---|---|
+| `ipconfig /all` (on a PC) | The IP, mask, gateway, and DHCP server the PC got |
+| `show ip route` | The routing table. `S*` is the static default route to the ISP. |
+| `show ip nat translations` | Every active NAT and PAT mapping. PAT entries include a port number after the IP. |
+| `show ip nat statistics` | Which interfaces are inside and outside, plus how many translations have happened |
+| `show access-lists` | The ACL and how many packets have matched it |
+
+## Part 2 Deliverables
+
+### 1. PAT: Workstations Reaching the Internet
+
+The ISP's loopback (8.8.8.8) stands in for an internet host. I pinged it from a PC at each site and then checked the translations on that site's border. PAT entries time out quickly, so I ran `show ip nat translations` right after each ping.
+
+**Screenshot: Psych East pinging 8.8.8.8**
+
+<!-- Screenshot: Psych East command prompt with a successful ping 8.8.8.8 -->
+
+**Screenshot: PAT translations on Main-Border**
+
+<!-- Screenshot: show ip nat translations on Main-Border showing 172.16.11.x translated to 152.16.10.1 with port numbers -->
+
+**Screenshot: North Guest pinging 8.8.8.8**
+
+<!-- Screenshot: North Guest command prompt with a successful ping 8.8.8.8 -->
+
+**Screenshot: PAT translations on North-Border-Dist**
+
+<!-- Screenshot: show ip nat translations on North-Border-Dist showing 172.16.20.x translated to 89.25.202.1 -->
+
+**Screenshot: South Clinic pinging 8.8.8.8**
+
+<!-- Screenshot: South Clinic command prompt with a successful ping 8.8.8.8 -->
+
+**Screenshot: PAT translations on South-Border-Dist**
+
+<!-- Screenshot: show ip nat translations on South-Border-Dist showing 172.16.16.x translated to 212.232.16.1 -->
+
+### 2. Static NAT: Remote Site Reaching the Main Campus Web Server
+
+This is the final test for the whole project. A North workstation opens the web page at 152.16.10.10. The traffic gets PAT'd out of North as 89.25.202.1, crosses the ISP, hits Main-Border, gets translated to 172.16.13.6 by static NAT, and is routed through the campus over OSPF to the web server. The reply takes the same path back and gets untranslated at both ends.
+
+**Screenshot: North Clinic browser on the Main web page**
+
+<!-- Screenshot: North Clinic Desktop -> Web Browser at http://152.16.10.10 showing the Main-Web page -->
+
+**Screenshot: South Guest browser on the Main web page**
+
+<!-- Screenshot: South Guest Desktop -> Web Browser at http://152.16.10.10 showing the Main-Web page -->
+
+**Screenshot: Static NAT entry on Main-Border**
+
+<!-- Screenshot: show ip nat translations on Main-Border right after the browser test, showing the static line 152.16.10.10 to 172.16.13.6 plus the tcp entries from 89.25.202.1 or 212.232.16.1 -->
