@@ -1220,27 +1220,27 @@ The ISP's loopback (8.8.8.8) stands in for an internet host. I pinged it from a 
 
 **Screenshot: Psych East pinging 8.8.8.8**
 
-<!-- Screenshot: Psych East command prompt with a successful ping 8.8.8.8 -->
+<img width="439" height="375" alt="image" src="https://github.com/user-attachments/assets/2129f53f-06f2-4641-9295-aa9c5c989dec" />
 
 **Screenshot: PAT translations on Main-Border**
 
-<!-- Screenshot: show ip nat translations on Main-Border showing 172.16.11.x translated to 152.16.10.1 with port numbers -->
+<img width="564" height="131" alt="image" src="https://github.com/user-attachments/assets/232c03f8-e6db-4e34-8eec-15c81ffd2307" />
 
 **Screenshot: North Guest pinging 8.8.8.8**
 
-<!-- Screenshot: North Guest command prompt with a successful ping 8.8.8.8 -->
+<img width="424" height="377" alt="image" src="https://github.com/user-attachments/assets/0cfa6e20-3663-44c4-b2d0-0a1101d4c53b" />
 
 **Screenshot: PAT translations on North-Border-Dist**
 
-<!-- Screenshot: show ip nat translations on North-Border-Dist showing 172.16.20.x translated to 89.25.202.1 -->
+<img width="551" height="126" alt="image" src="https://github.com/user-attachments/assets/611c2ded-2fe3-4466-aa4a-9313b75d4483" />
 
 **Screenshot: South Clinic pinging 8.8.8.8**
 
-<!-- Screenshot: South Clinic command prompt with a successful ping 8.8.8.8 -->
+<img width="430" height="391" alt="image" src="https://github.com/user-attachments/assets/e8092ab4-2d16-40ac-8e7b-1bba6511fcd8" />
 
 **Screenshot: PAT translations on South-Border-Dist**
 
-<!-- Screenshot: show ip nat translations on South-Border-Dist showing 172.16.16.x translated to 212.232.16.1 -->
+<img width="552" height="117" alt="image" src="https://github.com/user-attachments/assets/f7a61337-698c-460a-9729-c50e3fad5450" />
 
 ### 2. Static NAT: Remote Site Reaching the Main Campus Web Server
 
