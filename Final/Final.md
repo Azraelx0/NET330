@@ -23,10 +23,6 @@ Only the main campus is fully configured in Part 1. North and South are placed i
 
 **ISP** (Cisco 2911): stands in for the internet
 
-As of part 1:
-
-<img width="1537" height="685" alt="image" src="https://github.com/user-attachments/assets/1a85046a-5086-448e-b8bb-e1ed62fb0148" />
-
 ## Completed PKT File
 
 [Final Project Packet Tracer File](<NET-330-Final.pkt>)
@@ -34,6 +30,10 @@ As of part 1:
 ---
 
 # Part 1
+
+## Topology at the end of part 1
+
+<img width="1537" height="685" alt="image" src="https://github.com/user-attachments/assets/1a85046a-5086-448e-b8bb-e1ed62fb0148" />
 
 ## IP Addressing
 
@@ -601,9 +601,8 @@ Clinic West and Clinic Central are in different buildings but on the same VLAN, 
 | `show interfaces trunk` | Which ports are trunking and which VLANs are allowed and active on them |
 | `show ip interface brief` | Each interface or SVI, its IP, and whether it's up/up |
 | `show ip ospf neighbor` | The OSPF neighbors this router has found |
-| `show ip ospf interface vlan 100` | OSPF details for the Backbone, including whether MD5 authentication is on |
+| `show ip ospf` | OSPF details, including whether MD5 authentication is on |
 | `show ip route` | The routing table. `O` means learned through OSPF, `C` means directly connected, and `O*E2` is the default route from the border router. |
-| `ping` | Tests whether one device can reach another |
 
 On the Backbone VLAN, some neighbors show as **2WAY/DROTHER** instead of FULL. That's normal on a shared network like a VLAN. Routers only go FULL with the DR and BDR.
 
